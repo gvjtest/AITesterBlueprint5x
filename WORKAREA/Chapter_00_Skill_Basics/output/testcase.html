@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Cases - VWO Login Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f7fb;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      border-radius: 10px;
+      padding: 30px 40px;
+    }
+    h1, h2, h3 { color: #111827; }
+    h1 { text-align: center; margin-bottom: 20px; }
+    h2 { border-bottom: 2px solid #dfe7f1; padding-bottom: 8px; margin-top: 28px; }
+    .meta { margin: 12px 0 24px; }
+    table { border-collapse: collapse; width: 100%; margin: 14px 0; }
+    th, td { border: 1px solid #d1d5db; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .small { font-size: 12px; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>VWO Login Dashboard Test Cases</h1>
+    <div class="meta">
+      <p><strong>Source Test Plan:</strong> Chapter_00_Skill_Basics/output/testplan.html</p>
+      <p><strong>Template:</strong> Chapter_00_Skill_Basics/skills/testcase-creator-skill/dependent-files/Comprehensive_Test_Case_Template.docx</p>
+      <p class="small">This testcase set is derived only from the provided VWO Login Dashboard test plan and the supplied template structure.</p>
+    </div>
+
+    <h2>Test Case Summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Priority</th>
+          <th>Type</th>
+          <th>Preconditions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>TC-01</td><td>Successful login with valid credentials</td><td>High</td><td>Functional</td><td>Valid user account exists and is active.</td></tr>
+        <tr><td>TC-02</td><td>Login with invalid email format</td><td>High</td><td>Functional</td><td>Login page is loaded.</td></tr>
+        <tr><td>TC-03</td><td>Login with valid email but wrong password</td><td>High</td><td>Functional</td><td>Valid user account exists.</td></tr>
+        <tr><td>TC-04</td><td>Forgot password flow</td><td>High</td><td>Functional</td><td>User account exists; recovery email available.</td></tr>
+        <tr><td>TC-05</td><td>Remember me persistence</td><td>Medium</td><td>Functional</td><td>Login page is accessible and user has not opted out.</td></tr>
+        <tr><td>TC-06</td><td>Session timeout behavior</td><td>High</td><td>Security</td><td>User is logged in and idle session timeout is active.</td></tr>
+        <tr><td>TC-07</td><td>Access denied for locked or disabled account</td><td>High</td><td>Security</td><td>Disabled or locked account exists.</td></tr>
+        <tr><td>TC-08</td><td>SSO / enterprise login flow</td><td>High</td><td>Integration</td><td>SSO configuration is enabled for a test enterprise account.</td></tr>
+        <tr><td>TC-09</td><td>Dashboard entry after successful authentication</td><td>High</td><td>Functional</td><td>User is authenticated.</td></tr>
+        <tr><td>TC-10</td><td>Login on mobile device</td><td>Medium</td><td>Responsive</td><td>Mobile browser available and app supports responsive layout.</td></tr>
+        <tr><td>TC-11</td><td>Keyboard and screen reader accessibility validation</td><td>High</td><td>Accessibility</td><td>Browser accessibility tooling is available.</td></tr>
+        <tr><td>TC-12</td><td>HTTPS and security controls validation</td><td>High</td><td>Security</td><td>Application is loaded over HTTPS in QA/staging.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Detailed Test Cases</h2>
+
+    <h3>TC-01: Successful login with valid credentials</h3>
+    <table>
+      <tr><th>Objective</th><td>Validate that a user with valid credentials can successfully sign in and access the dashboard.</td></tr>
+      <tr><th>Preconditions</th><td>User exists in the system and has an active account. Login page is reachable via app.vwo.com.</td></tr>
+      <tr><th>Steps</th><td>1. Open the login page.<br>2. Enter a valid email ID.<br>3. Enter the correct password.<br>4. Click Sign In.</td></tr>
+      <tr><th>Expected Result</th><td>User is authenticated successfully and redirected to the dashboard without an error message.</td></tr>
+    </table>
+
+    <h3>TC-02: Login with invalid email format</h3>
+    <table>
+      <tr><th>Objective</th><td>Verify the system validates malformed email addresses before attempting authentication.</td></tr>
+      <tr><th>Preconditions</th><td>Login page is visible.</td></tr>
+      <tr><th>Steps</th><td>1. Enter an invalid email format such as abc or user@domain.<br>2. Enter any password.<br>3. Click Sign In.</td></tr>
+      <tr><th>Expected Result</th><td>The system displays a clear validation error and does not attempt login.</td></tr>
+    </table>
+
+    <h3>TC-03: Login with valid email but wrong password</h3>
+    <table>
+      <tr><th>Objective</th><td>Verify wrong password handling for registered users.</td></tr>
+      <tr><th>Preconditions</th><td>Valid user account exists.</td></tr>
+      <tr><th>Steps</th><td>1. Enter a valid email address.<br>2. Enter an incorrect password.<br>3. Click Sign In.</td></tr>
+      <tr><th>Expected Result</th><td>Authentication fails and user receives an appropriate error state without exposing account details.</td></tr>
+    </table>
+
+    <h3>TC-04: Forgot password flow</h3>
+    <table>
+      <tr><th>Objective</th><td>Verify users can recover access through the forgot password flow.</td></tr>
+      <tr><th>Preconditions</th><td>User exists and can receive reset emails.</td></tr>
+      <tr><th>Steps</th><td>1. Click Forgot Password.<br>2. Enter a valid email address.<br>3. Submit the form.<br>4. Check email inbox.<br>5. Use the reset link and set a new password.</td></tr>
+      <tr><th>Expected Result</th><td>Reset instructions are sent successfully, and the user can set a new password and log in using it.</td></tr>
+    </table>
+
+    <h3>TC-05: Remember me persistence</h3>
+    <table>
+      <tr><th>Objective</th><td>Ensure the Remember Me / persistent session option behaves as expected.</td></tr>
+      <tr><th>Preconditions</th><td>Valid credentials are available and the browser allows session persistence.</td></tr>
+      <tr><th>Steps</th><td>1. Log in with the Remember Me option enabled.<br>2. Close the browser.<br>3. Reopen the app and navigate to the login page or protected area.</td></tr>
+      <tr><th>Expected Result</th><td>User remains authenticated according to the configured session behavior, while invalid or timed sessions still require re-authentication.</td></tr>
+    </table>
+
+    <h3>TC-06: Session timeout behavior</h3>
+    <table>
+      <tr><th>Objective</th><td>Validate secure session handling when the session expires due to inactivity.</td></tr>
+      <tr><th>Preconditions</th><td>User is logged in and idle timeout is configured in the application.</td></tr>
+      <tr><th>Steps</th><td>1. Log in as a valid user.<br>2. Remain idle beyond the configured timeout period.<br>3. Attempt to perform an action requiring active authentication.</td></tr>
+      <tr><th>Expected Result</th><td>Session expires securely and user is redirected to login with a clear message, without access to protected resources.</td></tr>
+    </table>
+
+    <h3>TC-07: Access denied for locked or disabled account</h3>
+    <table>
+      <tr><th>Objective</th><td>Verify the system blocks disabled or locked accounts appropriately.</td></tr>
+      <tr><th>Preconditions</th><td>Disabled or locked user account exists.</td></tr>
+      <tr><th>Steps</th><td>1. Go to login page.<br>2. Enter credentials for the locked/disabled account.<br>3. Submit the form.</td></tr>
+      <tr><th>Expected Result</th><td>System denies access and displays the relevant error or lockout message.</td></tr>
+    </table>
+
+    <h3>TC-08: SSO / enterprise login flow</h3>
+    <table>
+      <tr><th>Objective</th><td>Verify enterprise users can log in through supported SSO/OAuth configuration.</td></tr>
+      <tr><th>Preconditions</th><td>SSO test user exists and enterprise configuration is enabled.</td></tr>
+      <tr><th>Steps</th><td>1. Navigate to the login page.<br>2. Select enterprise/SSO login.<br>3. Authenticate via the identity provider.<br>4. Return to the app dashboard.</td></tr>
+      <tr><th>Expected Result</th><td>The user is redirected back to the app and gains access only after successful identity provider authentication.</td></tr>
+    </table>
+
+    <h3>TC-09: Dashboard entry after successful authentication</h3>
+    <table>
+      <tr><th>Objective</th><td>Verify successful login transitions to the correct dashboard experience.</td></tr>
+      <tr><th>Preconditions</th><td>Valid user account and functional application state available.</td></tr>
+      <tr><th>Steps</th><td>1. Log in with valid credentials.<br>2. Observe the navigation and dashboard elements.</td></tr>
+      <tr><th>Expected Result</th><td>Authenticated user lands on the dashboard with expected widgets, menus, and permission-based content.</td></tr>
+    </table>
+
+    <h3>TC-10: Login on mobile device</h3>
+    <table>
+      <tr><th>Objective</th><td>Validate responsive behavior of the login experience on mobile devices.</td></tr>
+      <tr><th>Preconditions</th><td>Mobile browser/device is available and app is responsive.</td></tr>
+      <tr><th>Steps</th><td>1. Open the app on a mobile device/browser.<br>2. Enter valid credentials.<br>3. Review the layout and interactions on a smaller screen.</td></tr>
+      <tr><th>Expected Result</th><td>Fields, buttons, and error messages remain usable and readable on mobile without overlap or truncation.</td></tr>
+    </table>
+
+    <h3>TC-11: Keyboard and screen reader accessibility validation</h3>
+    <table>
+      <tr><th>Objective</th><td>Verify the login flow supports keyboard navigation and assistive technologies.</td></tr>
+      <tr><th>Preconditions</th><td>Accessibility tools or a screen reader is enabled.</td></tr>
+      <tr><th>Steps</th><td>1. Navigate the login form using only the keyboard.<br>2. Confirm focus order and visible focus state.<br>3. Inspect labels, alt text, and screen-reader output.</td></tr>
+      <tr><th>Expected Result</th><td>All login controls are accessible, focus is visible, and screen reader output is meaningful and accurate.</td></tr>
+    </table>
+
+    <h3>TC-12: HTTPS and security controls validation</h3>
+    <table>
+      <tr><th>Objective</th><td>Confirm the login experience enforces secure communication and basic security controls.</td></tr>
+      <tr><th>Preconditions</th><td>Application is configured in QA or Staging with HTTPS enabled.</td></tr>
+      <tr><th>Steps</th><td>1. Open the login page using HTTPS.<br>2. Review browser security indicators and session behavior.<br>3. Validate that sensitive flows are protected and error messages do not leak unnecessary information.</td></tr>
+      <tr><th>Expected Result</th><td>The login flow is served securely over HTTPS, and no insecure or leaked details are exposed.</td></tr>
+    </table>
+
+    <h2>Acceptance Summary</h2>
+    <ul>
+      <li>All critical login, forgot-password, security, and session flows are covered.</li>
+      <li>Accessibility, responsiveness, and enterprise login scenarios are included.</li>
+      <li>Test coverage aligns to the VWO Login Dashboard test plan and the supplied comprehensive test case template.</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+**Prompt**
+
+using @TEMPLATES/CLEAR/CLEAR.md, generate output of testcases in the .docs format in the ouput folder.
+
+Use the file below for Anti Hallucination rules
+@TEMPLATES/ANTI-HALLUCINATION/anti-halucination-rules.md

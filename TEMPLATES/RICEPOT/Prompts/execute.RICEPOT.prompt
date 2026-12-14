@@ -1,0 +1,11 @@
+**Prompt**
+
+Using the RICEPOT @TEMPLATES/RICEPOT/RICEPOT.md 
+
+Use the file below for Anti Hallucination rules
+@TEMPLATES/ANTI-HALLUCINATION/anti-halucination-rules.md
+
+Generate the Test plan for the website specificied.
+Use the template file located in @TEMPLATES/RICEPOT/Dependencies/.....md
+Output the resulting files in the @TEMPLATES/RICEPOT/Output folder.
+

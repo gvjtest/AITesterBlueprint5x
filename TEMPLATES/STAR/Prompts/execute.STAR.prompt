@@ -1,0 +1,6 @@
+**Prompt**
+
+@TEMPLATES/STAR/STAR.md Use this prompt and give me the output docs in the same folder output, so that i can review and edit. 
+
+Use the file below for Anti Hallucination rules
+@TEMPLATES/ANTI-HALLUCINATION/anti-halucination-rules.md

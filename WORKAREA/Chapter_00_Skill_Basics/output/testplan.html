@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Plan - VWO Login Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fb;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 32px 40px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+      border-radius: 8px;
+    }
+    h1, h2, h3 { color: #111827; }
+    h1 { text-align: center; margin-bottom: 20px; }
+    h2 { border-bottom: 2px solid #dfe7f1; padding-bottom: 6px; margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { border: 1px solid #d1d5db; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .note { font-style: italic; color: #374151; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Test Plan - VWO Login Dashboard</h1>
+
+    <h2>1. Objective</h2>
+    <p>
+      The goal of this test plan is to validate the VWO login dashboard at <strong>app.vwo.com</strong>
+      to ensure a secure, reliable, and user-friendly login experience for digital marketers, product managers,
+      UX designers, developers, and enterprise users.
+    </p>
+    <p>
+      This plan focuses on authentication, validation, session handling, accessibility, security, responsive behavior,
+      performance, enterprise integration, and onboarding flow quality.
+    </p>
+
+    <h2>2. Scope</h2>
+    <ul>
+      <li>Functional Testing: Validation of login form, authentication flow, password reset, session management, dashboard entry, and onboarding transitions.</li>
+      <li>Security Testing: HTTPS enforcement, rate limiting, brute-force protection, password hashing, session security, and SSO security validation.</li>
+      <li>Accessibility Testing: Keyboard navigation, screen reader support, high-contrast mode, focus management, and WCAG 2.1 AA compliance.</li>
+      <li>Performance Testing: Login page load time under 2 seconds, asset optimization, concurrency support, and high-availability validation.</li>
+      <li>Responsive Testing: Mobile, desktop, tablet, and cross-browser behavior.</li>
+      <li>Regression Testing: Validate core login, forgot password, and onboarding behaviors after all changes.</li>
+      <li>Enterprise Integration Testing: SSO, OAuth, and enterprise authentication policies.</li>
+      <li>Data Validation Testing: Email format, password validity rules, error messaging, and edge-case handling.</li>
+    </ul>
+
+    <h2>3. Inclusions</h2>
+    <ul>
+      <li>Valid email and password login</li>
+      <li>Invalid credential handling</li>
+      <li>Remember me behavior</li>
+      <li>Session timeout handling</li>
+      <li>Forgot password flow</li>
+      <li>Password strength and complexity validation</li>
+      <li>SSO and enterprise account login scenarios</li>
+      <li>Responsive layout checks</li>
+      <li>Accessibility validation using keyboard and screen readers</li>
+      <li>Performance and security validation</li>
+      <li>Registration and onboarding links</li>
+    </ul>
+
+    <h2>4. Test Environments</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Environment</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>QA</td>
+          <td>app.vwo.com</td>
+        </tr>
+        <tr>
+          <td>Staging</td>
+          <td>app.vwo.com</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ul>
+      <li>Browsers: Chrome, Edge, Firefox, Safari</li>
+      <li>Devices: Windows desktop, macOS desktop, iPhone, Android mobile, tablets</li>
+      <li>Network: Wi-Fi, broadband, and mobile data</li>
+      <li>Security: HTTPS, enterprise credentials, SSO test accounts, MFA-enabled users</li>
+    </ul>
+
+    <h2>5. Defect Reporting Procedure</h2>
+    <ul>
+      <li>Defects are reported in the tracking tool (JIRA or equivalent).</li>
+      <li>Each defect must include title, severity, priority, steps to reproduce, expected result, actual result, screenshots, and logs.</li>
+      <li>Defects will be triaged jointly by QA, engineering, and product owners.</li>
+      <li>Retesting will be performed after developers resolve defects.</li>
+    </ul>
+
+    <h2>6. Test Strategy</h2>
+    <ul>
+      <li>Equivalence Partitioning</li>
+      <li>Boundary Value Analysis</li>
+      <li>Decision Table Testing</li>
+      <li>Error Guessing</li>
+      <li>Exploratory Testing</li>
+      <li>Smoke testing before full execution</li>
+      <li>Concurrent validation across supported environments</li>
+      <li>Regression checks after fixes</li>
+    </ul>
+    <p class="note">The team will follow context-driven testing, shift-left testing, and end-to-end validation for the login journey.</p>
+
+    <h2>7. Test Schedule</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Scope</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Sprint 1</td><td>Requirement review and smoke validation</td></tr>
+        <tr><td>Sprint 2</td><td>Functional and security validation</td></tr>
+        <tr><td>Sprint 3</td><td>Accessibility, responsiveness, and regression testing</td></tr>
+        <tr><td>Sprint 4</td><td>Final sign-off and release readiness</td></tr>
+      </tbody>
+    </table>
+
+    <h2>8. Entry and Exit Criteria</h2>
+    <h3>Entry Criteria</h3>
+    <ul>
+      <li>Requirements, user flows, and login design are reviewed and approved.</li>
+      <li>QA environment is available and stable.</li>
+    </ul>
+    <h3>Exit Criteria</h3>
+    <ul>
+      <li>Critical and high-severity defects are resolved or accepted by stakeholders.</li>
+      <li>Test results and summaries are complete and signed off.</li>
+    </ul>
+
+    <h2>9. Test Deliverables</h2>
+    <ul>
+      <li>Test Plan</li>
+      <li>Test Scenarios</li>
+      <li>Test Cases</li>
+      <li>Defect Reports</li>
+      <li>Test Summary Report</li>
+    </ul>
+
+    <h2>10. Tools</h2>
+    <ul>
+      <li>JIRA</li>
+      <li>Browser Developer Tools</li>
+      <li>Google Analytics / product telemetry</li>
+      <li>Accessibility validation tools</li>
+      <li>Spreadsheet or test-case management documents</li>
+    </ul>
+
+    <h2>11. Risks and Mitigations</h2>
+    <ul>
+      <li><strong>Risk:</strong> Brute-force attacks. <strong>Mitigation:</strong> Rate limiting, monitoring, and MFA support.</li>
+      <li><strong>Risk:</strong> Performance degradation. <strong>Mitigation:</strong> Load testing and CDN optimization.</li>
+      <li><strong>Risk:</strong> Accessibility gaps. <strong>Mitigation:</strong> WCAG verification and keyboard validation.</li>
+    </ul>
+
+    <h2>12. Approvals</h2>
+    <ul>
+      <li>QA sign-off required before release</li>
+      <li>Product sign-off on login flow and onboarding experience</li>
+      <li>Security review for enterprise authentication features</li>
+    </ul>
+  </div>
+</body>
+</html>
